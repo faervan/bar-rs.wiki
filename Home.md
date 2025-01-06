@@ -6,7 +6,7 @@ While the configuration options aren't extensive at the moment, it's still good 
 On Linux, the config path is `$XDG_DATA_HOME/bar-rs/bar-rs.ini` or `$HOME/.local/share/bar-rs/bar-rs.ini`
 
 **Example:**<br>
-/home/alice/.local/share/bar-rs/bar-rs.ini
+`/home/alice/.config/bar-rs/bar-rs.ini`
 
 If it isn't, you may check [here](https://docs.rs/directories/latest/directories/struct.ProjectDirs.html#method.config_local_dir)
 
@@ -85,7 +85,7 @@ The following modules are currently available:
 | memory | Shows the current memory usage |
 | time | Shows the local time |
 | date | Shows the local date |
-| battery | Shows the current capacity and remaining time, needs to be reworked |
+| battery | Shows the current capacity and remaining time |
 | media | Shows the currently playing media as reported by `playerctl` |
 | volume | Shows the current audio volume as reported by `wpctl`, updated by `pactl` |
 | hyprland.window | Shows the name of the currently focused window |
