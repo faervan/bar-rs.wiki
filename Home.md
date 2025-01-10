@@ -1,6 +1,7 @@
 # Welcome to the bar-rs wiki!
 
-While the configuration options aren't extensive at the moment, it's still good to know what tools you've got!
+While the configuration options aren't extensive at the moment, it's still good to know what tools you've got!<br>
+There are some configuration examples at [default_config](https://github.com/Faervan/bar-rs/blob/main/default_config)
 
 ## Config path
 On Linux, the config path is `$XDG_DATA_HOME/bar-rs/bar-rs.ini` or `$HOME/.local/share/bar-rs/bar-rs.ini`
@@ -26,15 +27,18 @@ key = value
 | Color | A color as defined in the [CSS Color Module Level 4](https://www.w3.org/TR/css-color-4/) | `rgba(255, 0, 0, 0.5)`, `blue`, `rgb(255, 255, 255)` |
 | String | Just a String | `DP-1` |
 | float | A floating point number | `20`, `5.8` |
+| u32 | A positive integer of range $2^{32}$ (0-4294967295) | `0`, `50`, `1920` |
 | Value list | A list of values, separated by commas | `20, 5, 20` | 
 
 ## General
 The general section contains three options:
 | Option | Description | Data type | Default |
 | ------ | ----------- | --------- | ------- |
-| monitor | The monitor on which bar-rs should be. You might also have to set a hyprland rule for this. | String | eDP-1 |
+| monitor | The monitor on which bar-rs should open. If this is set, bar-rs will override the default values of `width` and `height` (only the defaults, not the ones you specify). | String | / |
 | hot_reloading | Whether bar-rs should monitor the config file for changes | bool | true |
-| close_on_fullscreen | Whether bar-rs should automatically close it's window when the active workspace is in fullscreen mode | bool | true |
+| width | The total width of the bar. The default depends on whether the bar is vertical or horizontal. | u32 | 30 or 1920 |
+| height | The total height of the bar. The default depends on whether the bar is vertical or horizontal. | u32 | 1080 or 30 |
+| anchor | The anchor to use. Can be `top`, `bottom`, `left` or `right`. This decides whether the bar is vertical or not. | String | top |
 
 **Example:**
 ```ini
