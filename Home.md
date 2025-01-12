@@ -12,7 +12,7 @@ On Linux, the config path is `$XDG_DATA_HOME/bar-rs/bar-rs.ini` or `$HOME/.local
 If it isn't, you may check [here](https://docs.rs/directories/latest/directories/struct.ProjectDirs.html#method.config_local_dir)
 
 ## Syntax
-bar-rs uses an ini-like configuration, which should be pretty easy to understand and use.
+bar-rs uses an ini-like configuration (as provided by [configparser](https://docs.rs/configparser/latest/configparser/)), which should be pretty easy to understand and use.
 
 It looks like this:
 ```ini
@@ -45,7 +45,7 @@ The general section contains three options:
 [general]
 monitor = DP-1
 hot_reloading = true
-close_on_fullscreen = true
+anchor = top
 ```
 
 ## General Styling
@@ -54,6 +54,7 @@ Some of these options might get overwritten by module-specific settings.
 | ------ | ----------- | --------- | ------- |
 | background | Background color of the status bar | Color | rgba(0, 0, 0, 0.5) |
 | spacing | Space between the modules, can be different for left, center and right | Value list (float) | 20, 20, 20 |
+| local_spacing | Space between the items in a module (e.g. icon and text) | float | 10 |
 | font_size | Default font size | float | 16 |
 | icon_size | Default icon size | float | 20 |
 | text_color | Default text color | Color | white |
@@ -68,6 +69,7 @@ font_size = 16
 icon_size = 20
 text_color = white
 icon_color = white
+local_spacing = 15
 ```
 
 ## Modules
@@ -101,15 +103,35 @@ To configure modules individually use a section name like this:
 ```
 where `{{name}}` is the name of the module, e. g. `cpu`
 
-All modules accept `font_size`, `icon_size`, `text_color` and `icon_color`.<br>
-hyprland.workspaces additionally accepts `active_color` and `active_background`
+All modules accept `spacing`, `font_size`, `icon_size`, `text_color` and `icon_color`, which overrides the defaults defined in `[style]`<br>
+Most modules also support `ìcon`, which is a `String` representing the icon to use.
+
+`date` and `time` support a `format` option to format the date/time. See [chrono](https://docs.rs/chrono/latest/chrono/format/strftime/index.html).
+
+`media` supports `max_length` and `max_title_length`.
+
+`hyprland.window` and `wayfire.window` accept a `max_length`, which represents the maximum character length of the window name<br>
+`hyprland.workspaces` additionally accepts `active_color` and `active_background`<br>
+`wayfire.workspaces` supports fields to set the workspace names using their row and column (see in the example below). Find some nice icons to use [here](https://www.nerdfonts.com/cheat-sheet)
 
 **Example:**
 ```ini
 [module:time]
 icon_size = 24
+format = %H:%M
 
 [module:hyprland.workspaces]
 active_color = black
 active_background = rgba(255, 255, 255, 0.5)
+
+[module:wayfire.workspaces]
+(0, 0) = 󰈹
+(1, 0) = 
+(2, 0) = 󰓓
+(0, 1) = 
+(1, 1) = 
+(2, 1) = 
+(0, 2) = 
+(1, 2) = 
+(2, 2) = 
 ```
