@@ -28,6 +28,7 @@ key = value
 | String | Just a String | `DP-1` |
 | float | A floating point number | `20`, `5.8` |
 | u32 | A positive integer of range $2^{32}$ (0-4294967295) | `0`, `50`, `1920` |
+| usize | A positive integer of range 0 - a lot (depends on your architecture, but probably enough) | `0`, `100000` |
 | Value list | A list of values, separated by commas | `20, 5, 20` | 
 
 ## General
@@ -96,23 +97,14 @@ The following modules are currently available:
 | volume | Shows the current audio volume as reported by `wpctl`, updated by `pactl` |
 | hyprland.window | Shows the name of the currently focused window |
 | hyprland.workspaces | Shows the currently open workspaces |
+| wayfire.window | Shows the name of the currently focused window |
+| wayfire.workspaces | Shows the currently open workspace |
 
 To configure modules individually use a section name like this:
 ```ini
 [module:{{name}}]
 ```
 where `{{name}}` is the name of the module, e. g. `cpu`
-
-All modules accept `spacing`, `font_size`, `icon_size`, `text_color` and `icon_color`, which overrides the defaults defined in `[style]`<br>
-Most modules also support `ìcon`, which is a `String` representing the icon to use.
-
-`date` and `time` support a `format` option to format the date/time. See [chrono](https://docs.rs/chrono/latest/chrono/format/strftime/index.html).
-
-`media` supports `max_length` and `max_title_length`.
-
-`hyprland.window` and `wayfire.window` accept a `max_length`, which represents the maximum character length of the window name<br>
-`hyprland.workspaces` additionally accepts `active_color` and `active_background`<br>
-`wayfire.workspaces` supports fields to set the workspace names using their row and column (see in the example below). Find some nice icons to use [here](https://www.nerdfonts.com/cheat-sheet)
 
 **Example:**
 ```ini
@@ -123,7 +115,112 @@ format = %H:%M
 [module:hyprland.workspaces]
 active_color = black
 active_background = rgba(255, 255, 255, 0.5)
+```
 
+### Cpu
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| font_size | font size | float | As set by `[style] font_size` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| icon | the icon to use | String | 󰻠 |
+
+### Memory
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| font_size | font size | float | As set by `[style] font_size` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| icon | the icon to use | String | 󰍛 |
+
+### Battery
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| font_size | font size | float | As set by `[style] font_size` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+
+### Volume
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| font_size | font size | float | As set by `[style] font_size` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+
+### Media
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| font_size | font size | float | As set by `[style] font_size` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| icon | the icon to use | String |  |
+| max_length | the maximum character length to show | usize | 35 |
+| max_title_length | the maximum character length of the title part of the media. Only applies if `max_length` is reached and the media has an artist | usize | 20 |
+
+### Date
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| font_size | font size | float | As set by `[style] font_size` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| icon | the icon to use | String |  |
+| format | How to format the date. See [chrono](https://docs.rs/chrono/latest/chrono/format/strftime/index.html) for the syntax. | String | `%a, %d. %b` |
+
+### Time
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| font_size | font size | float | As set by `[style] font_size` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| icon | the icon to use | String |  |
+| format | How to format the time. See [chrono](https://docs.rs/chrono/latest/chrono/format/strftime/index.html) for the syntax. | String | `%H:%M` |
+
+### Hyprland window
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| font_size | font size | float | As set by `[style] font_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| max_length | the maximum character length of the title | usize | 25 |
+
+### Hyprland workspaces
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| active_color | the color for the currently focused workspace | Color | black |
+| active_background | the background color for the currently focused workspace | Color | rgba(255, 255, 255, 0.5) |
+
+### Wayfire window
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| font_size | font size | float | As set by `[style] font_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| max_length | the maximum character length of the title | usize | 25 |
+
+### Wayfire workspaces
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| (row, column) | the name of the workspace | String | `row/column` |
+
+**Example:**
+```ini
 [module:wayfire.workspaces]
 (0, 0) = 󰈹
 (1, 0) = 
