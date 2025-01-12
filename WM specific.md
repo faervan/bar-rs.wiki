@@ -10,7 +10,9 @@ To have the `hyprland.workspaces` module show some nice workspace icons, set rul
 ```
 workspace = 1, defaultName:󰈹
 ```
-Find some nice icons to use [here](https://www.nerdfonts.com/cheat-sheet)
+
+> \[!TIP]
+> Find some nice icons to use as workspace names [here](https://www.nerdfonts.com/cheat-sheet)
 
 ## Wayfire
 Add this to your `~/.config/wayfire.ini` to launch bar-rs on startup:
