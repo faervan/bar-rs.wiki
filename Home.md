@@ -95,10 +95,12 @@ The following modules are currently available:
 | battery | Shows the current capacity and remaining time |
 | media | Shows the currently playing media as reported by `playerctl` |
 | volume | Shows the current audio volume as reported by `wpctl`, updated by `pactl` |
-| hyprland.window | Shows the name of the currently focused window |
+| hyprland.window | Shows the title of the currently focused window |
 | hyprland.workspaces | Shows the currently open workspaces |
-| wayfire.window | Shows the name of the currently focused window |
+| wayfire.window | Shows the title of the currently focused window |
 | wayfire.workspaces | Shows the currently open workspace |
+| niri.window | Shows the title or app_id of the currently focused window |
+| niri.workspaces | Shows the currently open workspaces |
 
 To configure modules individually use a section name like this:
 ```ini
@@ -247,4 +249,42 @@ Name: `wayfire.workspaces`
 (0, 2) = 
 (1, 2) = 
 (2, 2) = 
+```
+
+### Niri window
+Name: `niri.window`
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| font_size | font size | float | As set by `[style] font_size` |
+| text_color | text color | Color | As set by `[style] text_color` |
+| max_length | the maximum character length of the title | usize | 25 |
+| show_app_id | Show the app_id instead of the window title | bool | false |
+
+### Niri workspaces
+Name: `niri.workspaces`
+| Option | Description | Data type | Default |
+| ------ | ----------- | --------- | ------- |
+| spacing | Space between the icon and text | float | As set by `[style] local_spacing` |
+| icon_size | icon size | float | As set by `[style] icon_size` |
+| icon_color | icon color | Color | As set by `[style] icon_color` |
+| active_color | the color for the currently focused workspace | Color | black |
+| active_background | the background color for the currently focused workspace | Color | rgba(255, 255, 255, 0.5) |
+| Output: n | the name of the nth workspace on the given output (monitor) | String | `DP-1: 1` |
+| fallback_icon | the icon to use for unnamed workspaces | String | `` |
+| output_order | the order of the workspaces, depending on their output (monitor) | Value list (String) | `DP-1, HDMI-A-1` |
+
+> \[!TIP]
+> Find some nice icons to use as workspace names [here](https://www.nerdfonts.com/cheat-sheet)
+
+**Example:**
+```ini
+[module:niri.workspaces]
+spacing = 15
+fallback_icon = 
+output_order = DP-1, HDMI-A-1
+DP-1: 1 = 󰈹
+DP-1: 2 = 
+DP-1: 3 = 󰓓
+DP-1: 4 = 
+DP-1: 5 = 
 ```
