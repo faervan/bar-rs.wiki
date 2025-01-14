@@ -269,9 +269,9 @@ Name: `niri.workspaces`
 | icon_color | icon color | Color | As set by `[style] icon_color` |
 | active_color | the color for the currently focused workspace | Color | black |
 | active_background | the background color for the currently focused workspace | Color | rgba(255, 255, 255, 0.5) |
-| Output: n | the name of the nth workspace on the given output (monitor) | String | `DP-1: 1` |
-| fallback_icon | the icon to use for unnamed workspaces | String | `` |
-| output_order | the order of the workspaces, depending on their output (monitor) | Value list (String) | `DP-1, HDMI-A-1` |
+| Output: n | the name of the nth workspace on the given output (monitor) | String | / |
+| fallback_icon | the icon to use for unnamed workspaces | String | / |
+| output_order | the order of the workspaces, depending on their output (monitor) | Value list (String) | / |
 
 > \[!TIP]
 > Find some nice icons to use as workspace names [here](https://www.nerdfonts.com/cheat-sheet)
